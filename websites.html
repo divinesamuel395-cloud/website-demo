@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BusinessPro Portfolio Demo</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;scroll-behavior:smooth;}
+    body {background:#f4f6f8;color:#333;line-height:1.6;}
+    a {text-decoration:none;}
+
+    nav {position:fixed;top:0;width:100%;background:#fff;box-shadow:0 2px 12px rgba(0,0,0,0.08);padding:15px 50px;display:flex;justify-content:space-between;align-items:center;z-index:1000;transition:0.3s;}
+    nav.scrolled {background:#0d6efd;color:#fff;box-shadow:0 4px 20px rgba(0,0,0,0.1);}
+    nav strong {font-size:1.5rem;color:#0d6efd;transition:0.3s;}
+    nav.scrolled strong {color:#fff;}
+    nav a {margin:0 15px;color:#333;font-weight:500;transition:0.3s;}
+    nav.scrolled a {color:#fff;}
+    nav a:hover {color:#0d6efd;}
+
+    header {background:#0d6efd;color:#fff;padding:120px 20px 80px;text-align:center;transition:0.3s;}
+    header h1, header p, .btn {opacity:0;transform:translateY(20px);animation:fadeUp 1s forwards;}
+    header h1 {animation-delay:0.3s;font-size:3rem;margin-bottom:15px;}
+    header p {animation-delay:0.5s;font-size:1.2rem;margin-bottom:25px;}
+    .btn {animation-delay:0.7s;background:#fff;color:#0d6efd;padding:15px 35px;border-radius:50px;font-weight:700;display:inline-block;transition:0.3s;}
+    .btn:hover {background:#e6e6e6;}
+
+    @keyframes fadeUp {to {opacity:1;transform:translateY(0);}}
+
+    section {padding:80px 20px;max-width:1200px;margin:auto;}
+    h2 {font-size:2rem;text-align:center;margin-bottom:40px;color:#0d6efd;opacity:0;transform:translateY(20px);transition:0.5s;}
+
+    .services, .testimonials {display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:30px}
+    .card, .testimonial-card {background:#fff;padding:35px;border-radius:20px;box-shadow:0 10px 25px rgba(0,0,0,0.05);transition:0.5s;opacity:0;transform:translateY(30px);}
+    .card:hover, .testimonial-card:hover {transform:translateY(-5px) scale(1.02);box-shadow:0 15px 30px rgba(0,0,0,0.08);}
+    .card h3, .testimonial-card strong {color:#0d6efd;}
+    .about p, .contact p {text-align:center;font-size:1.1rem;max-width:800px;margin:0 auto;opacity:0;transform:translateY(20px);transition:0.5s;}
+
+    footer {background:#222;color:#ccc;text-align:center;padding:30px;font-size:0.9rem;}
+    @media(max-width:768px){header h1 {font-size:2.2rem;}header p {font-size:1rem;}nav {padding:15px 20px;}}
+  </style>
+</head>
+<body>
+
+  <nav id="navbar">
+    <strong>BusinessPro</strong>
+    <div>
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#services">Services</a>
+      <a href="#testimonials">Testimonials</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </nav>
+
+  <header id="home">
+    <h1>BusinessPro Portfolio Demo</h1>
+    <p>Check out a sample website ready to impress potential clients.</p>
+    <a class="btn" href="https://wa.me/2348153061563">Chat on WhatsApp</a>
+  </header>
+
+  <section id="services">
+    <h2>Services Overview</h2>
+    <div class="services">
+      <div class="card">
+        <h3>Website Design</h3>
+        <p>Responsive, modern designs tailored for each client.</p>
+      </div>
+      <div class="card">
+        <h3>Branding</h3>
+        <p>Professional logos, colors, and identity design.</p>
+      </div>
+      <div class="card">
+        <h3>Digital Presence</h3>
+        <p>Improve visibility and credibility online effectively.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="about" class="about">
+    <h2>About This Demo</h2>
+    <p>This portfolio demo showcases a high-quality professional website template you can offer to businesses. Customize it with any client's information, services, and branding.</p>
+  </section>
+
+  <section id="testimonials">
+    <h2>Client Feedback</h2>
+    <div class="testimonials">
+      <div class="testimonial-card">
+        <p>"The demo helped me convince clients to buy my web services instantly."</p>
+        <strong>- Portfolio Client</strong>
+      </div>
+      <div class="testimonial-card">
+        <p>"Modern, professional and fully responsive — exactly what I needed to showcase my skills."</p>
+        <strong>- Portfolio Client</strong>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="contact">
+    <h2>Contact</h2>
+    <p>Interested in this design? Reach out and start offering professional websites today.</p>
+    <a class="btn" href="https://wa.me/2348153061563">Message Us</a>
+  </section>
+
+  <footer>
+    <p>&copy; 2025 BusinessPro. Portfolio Demo.</p>
+  </footer>
+
+  <script>
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      if(window.scrollY > 50){ navbar.classList.add('scrolled'); } 
+      else { navbar.classList.remove('scrolled'); }
+    });
+
+    const faders = document.querySelectorAll('section, .card, .testimonial-card, .about p, .contact p, h2');
+    const appearOptions = { threshold: 0.1, rootMargin: '0px 0px -50px 0px' };
+    const appearOnScroll = new IntersectionObserver(function(entries, observer){
+      entries.forEach(entry => {
+        if(!entry.isIntersecting) return;
+        entry.target.style.opacity = 1;
+        entry.target.style.transform = 'translateY(0)';
+        observer.unobserve(entry.target);
+      });
+    }, appearOptions);
+    faders.forEach(fader => { appearOnScroll.observe(fader); });
+  </script>
+
+</body>
+</html>
